@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .checkbox-container {
+            margin: 20px 0;
+            text-align: left;
+            display: inline-block;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        label {
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .success {
+            color: green;
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Verification</h2>
+        <div class="checkbox-container">
+            <input type="checkbox" id="verifyCheckbox">
+            <label for="verifyCheckbox">I'm not a robot</label>
+        </div>
+        <button id="verifyBtn" disabled>Verify</button>
+        <div class="success" id="successMsg">✓ Verification successful!</div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('verifyCheckbox');
+        const button = document.getElementById('verifyBtn');
+        const successMsg = document.getElementById('successMsg');
+
+        checkbox.addEventListener('change', () => {
+            button.disabled = !checkbox.checked;
+        });
+
+        button.addEventListener('click', () => {
+            successMsg.style.display = 'block';
+            button.disabled = true;
+        });
+    </script>
+</body>
+</html>
